@@ -8,9 +8,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
-import org.apache.commons.fileupload.FileItem;
+import org.apache.commons.fileupload2.core.DiskFileItem;
 import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -414,7 +414,7 @@ public class Upload {
 		int m = 0;
 		if (this._UploadItems != null) { // 处理文件上传
 			for (int i = 0; i < this._UploadItems.size(); i++) {
-				FileItem item = (FileItem) this._UploadItems.get(i);
+				DiskFileItem item = (DiskFileItem) this._UploadItems.get(i);
 				if (item.isFormField() && item.getFieldName().equals(_uploadName) || !item.isFormField()) {
 					FileUpload fu = this.takeFileUpload(item, m);
 					handleSubs(fu);
@@ -968,7 +968,7 @@ public class Upload {
 			fu.setLength(itemobj.toString().length() / 3);
 			fu.setContextType("image/jpeg");
 		} else {
-			FileItem item = (FileItem) itemobj;
+			DiskFileItem item = (DiskFileItem) itemobj;
 			try {
 				byte[] buf = item.getName().getBytes("UTF-8");
 				name = new String(buf, "UTF-8");
@@ -1035,8 +1035,8 @@ public class Upload {
 			UFile.createBinaryFile(uploadedFile.getAbsolutePath(), buf, true);
 
 		} else {
-			FileItem item = (FileItem) itemobj;
-			item.write(uploadedFile);
+			DiskFileItem item = (DiskFileItem) itemobj;
+			item.write(uploadedFile.toPath());
 		}
 	}
 

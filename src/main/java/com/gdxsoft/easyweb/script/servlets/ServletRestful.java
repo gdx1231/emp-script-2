@@ -4,14 +4,14 @@ import java.io.File;
 import java.io.IOException;
 import java.util.List;
 
-import javax.servlet.ServletException;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
-import org.apache.commons.fileupload.FileItem;
-import org.apache.commons.fileupload.disk.DiskFileItemFactory;
-import org.apache.commons.fileupload.servlet.ServletFileUpload;
+import org.apache.commons.fileupload2.core.DiskFileItem;
+import org.apache.commons.fileupload2.core.DiskFileItemFactory;
+import org.apache.commons.fileupload2.jakarta.servlet6.JakartaServletFileUpload;
 import org.apache.commons.lang3.StringUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -494,24 +494,20 @@ public class ServletRestful extends HttpServlet {
 			return;
 		}
 
-		DiskFileItemFactory factory = new DiskFileItemFactory();
-		// 设置内存缓冲区，超过后写入临时文件
-		int bufferSize = 1024 * 1024 * 10; // 10M
+                // Create factory using builder pattern
+                File tempPath = new File(UPath.getPATH_UPLOAD() + "/" + Upload.DEFAULT_UPLOAD_PATH);
+                DiskFileItemFactory factory = DiskFileItemFactory.builder()
+                        .setFile(tempPath)
+                        .setThreshold(1024 * 1024 * 10) // 10MB threshold
+                        .get();
 
-		factory.setSizeThreshold(bufferSize);// 设置缓冲区大小，这里是10M
-		// 设置临时文件存储位置
-		File tempPath = new File(UPath.getPATH_UPLOAD() + "/" + Upload.DEFAULT_UPLOAD_PATH);
-		factory.setRepository(tempPath);
-		ServletFileUpload upload = new ServletFileUpload(factory);
-
-		long maxSize = 1024 * 1024 * 1024 * 2; // 2g
-		upload.setSizeMax(maxSize);
+                JakartaServletFileUpload upload = new JakartaServletFileUpload(factory);
 
 		List<?> items = null;
 		try {
 			items = upload.parseRequest(rv.getRequest());
 			for (int i = 0; i < items.size(); i++) {
-				FileItem item = (FileItem) items.get(i);
+				DiskFileItem item = (DiskFileItem) items.get(i);
 				if (item.isFormField()) {
 					rv.addValue(item.getFieldName(), item.getString());
 				} else {

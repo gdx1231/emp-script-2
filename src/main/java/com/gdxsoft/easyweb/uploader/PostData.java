@@ -5,13 +5,13 @@ import java.io.IOException;
 import java.io.UnsupportedEncodingException;
 import java.util.List;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
-import org.apache.commons.fileupload.FileItem;
-import org.apache.commons.fileupload.FileUploadException;
-import org.apache.commons.fileupload.disk.DiskFileItemFactory;
-import org.apache.commons.fileupload.servlet.ServletFileUpload;
+import org.apache.commons.fileupload2.core.DiskFileItem;
+import org.apache.commons.fileupload2.core.FileUploadException;
+import org.apache.commons.fileupload2.core.DiskFileItemFactory;
+import org.apache.commons.fileupload2.jakarta.servlet6.JakartaServletFileUpload;
 
 import com.gdxsoft.easyweb.utils.UPath;
 import com.gdxsoft.easyweb.utils.Utils;
@@ -50,7 +50,7 @@ public class PostData {
 	}
 
 	public void doPost() throws IOException {
-		boolean isMultipart = ServletFileUpload.isMultipartContent(_request);
+		boolean isMultipart = JakartaServletFileUpload.isMultipartContent(_request);
 		if (_request.getParameter("EWA_UP_GUID") == null) {
 			return;
 		}
@@ -152,16 +152,13 @@ public class PostData {
 	 * 处理文件上传
 	 */
 	private void processFileUpload() {
-		DiskFileItemFactory factory = new DiskFileItemFactory();
-		// 设置内存缓冲区，超过后写入临时文件
-		factory.setSizeThreshold(10240000);
-		// 设置临时文件存储位置
-		factory.setRepository(new File(this._uploadTempDir));
-		ServletFileUpload upload = new ServletFileUpload(factory);
-		// 设置单个文件的最大上传值
-		upload.setFileSizeMax(102400000);
-		// 设置整个request的最大值
-		upload.setSizeMax(102400000);
+                // Create factory using builder pattern
+                DiskFileItemFactory factory = DiskFileItemFactory.builder()
+                        .setFile(new File(this._uploadTempDir))
+                        .setThreshold(10240000)
+                        .get();
+
+                JakartaServletFileUpload upload = new JakartaServletFileUpload(factory);
 		upload.setProgressListener(new FileUploadListener(_request));
 		// 保存初始化后的FileUploadStatus Bean
 		saveStatusBean(_request, initStatusBean());
@@ -170,14 +167,14 @@ public class PostData {
 			List<?> items = upload.parseRequest(_request);
 			// 获得返回url
 			for (int i = 0; i < items.size(); i++) {
-				FileItem item = (FileItem) items.get(i);
+				DiskFileItem item = (DiskFileItem) items.get(i);
 				if (item.isFormField()) {
 					break;
 				}
 			}
 			// 处理文件上传
 			for (int i = 0; i < items.size(); i++) {
-				FileItem item = (FileItem) items.get(i);
+				DiskFileItem item = (DiskFileItem) items.get(i);
 
 				// 取消上传
 				if (getStatusBean(_request).getCancel()) {
@@ -189,7 +186,7 @@ public class PostData {
 					FileUpload fu = this.addFileUpload(satusBean, item, i);
 
 					File uploadedFile = new File(fu.getSavePath());
-					item.write(uploadedFile);
+					item.write(uploadedFile.toPath());
 
 					saveStatusBean(_request, satusBean);
 					Thread.sleep(500);
@@ -229,7 +226,7 @@ public class PostData {
 		}
 	}
 
-	private FileUpload addFileUpload(FileUploadStatus satusBean, FileItem item,
+	private FileUpload addFileUpload(FileUploadStatus satusBean, DiskFileItem item,
 			int index) {
 		FileUpload fu = satusBean.getUploadFileUrlList().get(index + "");
 		if (fu == null) {

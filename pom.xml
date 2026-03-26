@@ -6,7 +6,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.gdxsoft.easyweb</groupId>
 	<artifactId>emp-script</artifactId>
-	<version>1.1.10</version>
+	<version>2.0.0</version>
 	<name>Easy Web Application Builder</name>
 	<description>Web系统快速成型系统</description>
 
@@ -50,10 +50,9 @@
 		<plugins>
 			<plugin>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>3.11.0</version>
+				<version>3.13.0</version>
 				<configuration>
-					<source>1.8</source>
-					<target>1.8</target>
+					<release>17</release>
 				</configuration>
 			</plugin>
 			<!--
@@ -77,7 +76,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-source-plugin</artifactId>
-				<version>3.2.1</version>
+				<version>3.3.1</version>
 				<executions>
 					<execution>
 						<phase>package</phase>
@@ -92,7 +91,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-javadoc-plugin</artifactId>
-				<version>3.2.0</version>
+				<version>3.10.0</version>
 				<executions>
 					<execution>
 						<phase>package</phase>
@@ -198,7 +197,7 @@
 		<dependency>
 			<groupId>com.gdxsoft.easyweb</groupId>
 			<artifactId>emp-script-utils</artifactId>
-			<version>1.1.10</version>
+			<version>2.0.0</version>
 		</dependency>
 
 		<!-- https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
@@ -221,11 +220,11 @@
 			<version>3.18.0</version>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/commons-fileupload/commons-fileupload -->
+		<!-- https://mvnrepository.com/artifact/org.apache.commons/commons-fileupload2-jakarta-servlet6 -->
 		<dependency>
-			<groupId>commons-fileupload</groupId>
-			<artifactId>commons-fileupload</artifactId>
-			<version>1.6.0</version>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-fileupload2-jakarta-servlet6</artifactId>
+			<version>2.0.0-M5</version>
 		</dependency>
 		<!-- https://mvnrepository.com/artifact/commons-io/commons-io -->
 		<dependency>
@@ -272,19 +271,19 @@
 			<artifactId>jsoup</artifactId>
 			<version>1.17.2</version>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/javax.servlet/javax.servlet-api -->
+		<!-- https://mvnrepository.com/artifact/jakarta.servlet/jakarta.servlet-api -->
 		<dependency>
-			<groupId>javax.servlet</groupId>
-			<artifactId>javax.servlet-api</artifactId>
-			<version>4.0.1</version>
+			<groupId>jakarta.servlet</groupId>
+			<artifactId>jakarta.servlet-api</artifactId>
+			<version>5.0.0</version>
 			<scope>provided</scope>
 		</dependency>
 
-		<!-- https://mvnrepository.com/artifact/javax.websocket/javax.websocket-api -->
+		<!-- https://mvnrepository.com/artifact/jakarta.websocket/jakarta.websocket-api -->
 		<dependency>
-			<groupId>javax.websocket</groupId>
-			<artifactId>javax.websocket-api</artifactId>
-			<version>1.1</version>
+			<groupId>jakarta.websocket</groupId>
+			<artifactId>jakarta.websocket-api</artifactId>
+			<version>2.0.0</version>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
@@ -298,83 +297,9 @@
 			<artifactId>jodconverter-local</artifactId>
 			<version>4.4.4</version>
 		</dependency>
-		<!-- https://mvnrepository.com/artifact/jdbf/jdbf openmindonline -->
-		<dependency>
-			<groupId>jdbf</groupId>
-			<artifactId>jdbf</artifactId>
-			<version>1.0</version>
-		</dependency>
-
-
-		<!-- https://mvnrepository.com/artifact/com.github.spyhunter99/jdbf -->
-		<!-- <dependency>
-			<groupId>com.github.spyhunter99</groupId>
-			<artifactId>jdbf</artifactId>
-			<version>2.2.1</version>
-			</dependency> -->
-		<dependency>
-			<groupId>org.slf4j</groupId>
-			<artifactId>slf4j-jdk14</artifactId>
-			<version>1.7.32</version>
-			<scope>test</scope>
-		</dependency>
-		<!-- https://mvnrepository.com/artifact/org.junit.jupiter/junit-jupiter-api -->
-		<dependency>
-			<groupId>org.junit.jupiter</groupId>
-			<artifactId>junit-jupiter-api</artifactId>
-			<version>5.7.1</version>
-			<scope>test</scope>
-		</dependency>
-
-		<!-- https://mvnrepository.com/artifact/com.mysql/mysql-connector-j -->
-		<dependency>
-			<groupId>com.mysql</groupId>
-			<artifactId>mysql-connector-j</artifactId>
-			<version>9.1.0</version>
-			<scope>test</scope>
-		</dependency>
-		<!-- Source: https://mvnrepository.com/artifact/com.microsoft.sqlserver/mssql-jdbc -->
-		<dependency>
-			<groupId>com.microsoft.sqlserver</groupId>
-			<artifactId>mssql-jdbc</artifactId>
-			<version>12.4.3.jre8</version>
-			<scope>test</scope>
-		</dependency>
-
 	</dependencies>
 
-	<repositories>
-		<!-- <repository>
-			<id>xwiki-releases</id>
-			<name>XWiki Nexus Releases Repository Proxy</name>
-			<url>http://nexus.xwiki.org/nexus/content/groups/public</url>
-
-			</repository> -->
-		<repository>
-			<id>openmindonline-releases</id>
-			<name>openmindonline Nexus Releases Repository Proxy</name>
-			<url>https://repository.openmindonline.it</url>
-		</repository>
-	</repositories>
-	<!-- <pluginRepositories>
-		<pluginRepository>
-		<id>xwiki-releases</id>
-		<name>XWiki Nexus Plugin Releases Repository Proxy</name>
-		<url>http://nexus.xwiki.org/nexus/content/groups/public</url>
-		</pluginRepository>
-		<pluginRepository>
-		<id>openmindonline-releases</id>
-		<name>openmindonline Nexus Releases Repository Proxy</name>
-		<url>http://repository.openmindonline.it</url>
-		</pluginRepository>
-		</pluginRepositories> -->
-	<!-- 发布项目 -->
-	<!-- mvn clean deploy -P release -->
-	<!--
-		https://issues.sonatype.org/browse/OSSRH-65277
-		管理发布地址
-		https://oss.sonatype.org/
-	-->
+	<!-- 发布项目配置 -->
 	<profiles>
 		<profile>
 			<id>release</id> <!-- 部署要用到 -->
@@ -384,7 +309,7 @@
 					<plugin>
 						<groupId>org.apache.maven.plugins</groupId>
 						<artifactId>maven-source-plugin</artifactId>
-						<version>3.2.1</version>
+						<version>3.3.1</version>
 						<executions>
 							<execution>
 								<phase>package</phase>
@@ -398,7 +323,7 @@
 					<plugin>
 						<groupId>org.apache.maven.plugins</groupId>
 						<artifactId>maven-javadoc-plugin</artifactId>
-						<version>3.2.0</version>
+						<version>3.10.0</version>
 						<executions>
 							<execution>
 								<phase>package</phase>
@@ -420,7 +345,7 @@
 						<!-- 进行延签 -->
 						<groupId>org.apache.maven.plugins</groupId>
 						<artifactId>maven-gpg-plugin</artifactId>
-						<version>1.6</version>
+						<version>3.2.3</version>
 						<executions>
 							<execution>
 								<phase>verify</phase>

@@ -380,24 +380,35 @@ public class ActionJSON {
 			if (!StringUtils.isBlank(param.getBody())) {
 				result = net.doPut(url, param.getBody());
 			} else {
-				result = net.doPut(url, param.getData());
+				JSONObject json = new JSONObject(param.getData());
+				result = net.doPut(url, json.toString());
 			}
 		} else if ("PATCH".equalsIgnoreCase(param.getMethod())) {
 			if (!StringUtils.isBlank(param.getBody())) {
 				result = net.doPatch(url, param.getBody());
 			} else {
-				result = net.doPatch(url, param.getData());
+				JSONObject json = new JSONObject(param.getData());
+				result = net.doPatch(url, json.toString());
 			}
 		} else if ("DELETE".equalsIgnoreCase(param.getMethod())) {
-			if (!StringUtils.isBlank(param.getBody())) {
-				if (param.getBody().length() == 0) {
-					result = net.doDelete(url);
-				} else {
-					result = net.doDelete(url, param.getBody());
+			String urlWithParams = url;
+			if (param.getData() != null && !param.getData().isEmpty()) {
+				StringBuilder params = new StringBuilder();
+				for (Map.Entry<String, String> entry : param.getData().entrySet()) {
+					if (params.length() > 0) {
+						params.append("&");
+					}
+					params.append(Utils.textToUrl(entry.getKey()));
+					params.append("=");
+					params.append(Utils.textToUrl(entry.getValue()));
 				}
-			} else {
-				result = net.doDelete(url, param.getData());
+				if (url.contains("?")) {
+					urlWithParams = url + "&" + params.toString();
+				} else {
+					urlWithParams = url + "?" + params.toString();
+				}
 			}
+			result = net.doDelete(urlWithParams);
 		} else {
 			throw new Exception("invalid method: " + param.getMethod());
 		}

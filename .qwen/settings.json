@@ -3,7 +3,12 @@
     "allow": [
       "Bash(mvn *)",
       "Bash(./call-ewa-api.sh *)",
-      "Bash(bash *)"
+      "Bash(bash *)",
+      "Bash(sed *)",
+      "Bash(git checkout *)",
+      "Bash(python3 *)",
+      "Bash(rm *)"
     ]
-  }
+  },
+  "$version": 3
 }

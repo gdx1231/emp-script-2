@@ -16,7 +16,7 @@ import com.gdxsoft.easyweb.data.DTCell;
 import com.gdxsoft.easyweb.data.DTColumn;
 import com.gdxsoft.easyweb.data.DTTable;
 import com.gdxsoft.easyweb.data.export.TxtExport;
-import com.gdxsoft.easyweb.data.export.DbfExport;
+
 import com.gdxsoft.easyweb.data.export.ExcelExport;
 import com.gdxsoft.easyweb.data.export.IExport;
 import com.gdxsoft.easyweb.data.export.XmlExport;
@@ -294,7 +294,8 @@ public class ActionListFrame extends ActionBase implements IAction {
 		IExport exp = null;
 		boolean isExcel = false;
 		if (downType.equals("DBF")) {
-			exp = new DbfExport();
+			// DbfExport not available in current build - skip DBF export
+			throw new Exception("DBF export not supported in this version");
 		} else if (downType.equals("XML")) {
 			exp = new XmlExport();
 		} else if (downType.equals("TXT")) {
