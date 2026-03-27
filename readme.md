@@ -692,12 +692,44 @@ CREATE TABLE EWA_CFG_TREE (
  CONSTRAINT PK_EWA_CFG_TREE PRIMARY KEY (XMLNAME)
 );
 ```
+## 环境要求
+
+- **JDK 17+** (项目使用 Java 17 编译，`maven-compiler-plugin` 配置 `<release>17</release>`)
+- Maven 3.x+
+
 ## Official web
-https://www.gdxsoft.com 
+https://www.gdxsoft.com
 
 ## Github
 https://github.com/gdx1231/emp-script
 
+## 构建和运行
+
+### 编译项目
+```bash
+mvn clean compile
+```
+
+### 打包
+```bash
+mvn clean package
+```
+
+打包输出:
+- `target/emp-script-{version}.jar` - 主 JAR 包
+- `target/emp-script-{version}-sources.jar` - 源代码 JAR
+- `target/emp-script-{version}-javadoc.jar` - Javadoc JAR
+- `target/emp-script-last.jar` - 副本
+
+### 安装到本地仓库
+```bash
+mvn clean install
+```
+
+### 发布到 Maven Central
+```bash
+mvn clean deploy -P release
+```
 
 ## Maven
 ```
