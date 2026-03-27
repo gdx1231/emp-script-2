@@ -701,7 +701,7 @@ CREATE TABLE EWA_CFG_TREE (
 https://www.gdxsoft.com
 
 ## Github
-https://github.com/gdx1231/emp-script
+https://github.com/gdx1231/emp-script-2
 
 ## 构建和运行
 
